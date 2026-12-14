@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CashCount – US cash visualizer</title>
+<script>
+  // Apply the preference before the stylesheet paints the page.
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  let savedTheme;
+  try { savedTheme = localStorage.getItem('cashcount-theme'); } catch {}
+  document.documentElement.dataset.theme = savedTheme || (systemTheme.matches ? 'dark' : 'light');
+</script>
 <link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="styles.css">
 <script defer src="app.js"></script>
@@ -14,6 +21,10 @@
     <h1><img src="assets/icon.svg" alt="">CashCount</h1>
     <div class="currency"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="white"/><path stroke="#c33e47" stroke-width="1.55" d="M0 .8H30M0 3.87H30M0 6.94H30M0 10H30M0 13.07H30M0 16.14H30M0 19.2H30"/><path fill="#31497b" d="M0 0H13V10.8H0Z"/><path stroke="white" stroke-dasharray="1 1.5" d="M1 1.6H12M2.2 3.5H12M1 5.4H12M2.2 7.3H12M1 9.2H12"/></svg> USD</div>
     <button id="help" aria-label="How it works"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M9.2 9a2.8 2.8 0 0 1 5.6 0c0 2.5-2.8 2.1-2.8 4.3M12 16.4v.2"/></svg><span>How it works</span></button>
+    <button id="theme" role="switch" aria-label="Dark mode" aria-checked="false">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+    </button>
   </div>
 </header>
 <main class="wrap">
@@ -36,8 +47,9 @@
       <h2 id="title">Cash breakdown</h2>
       <div id="summary" aria-live="polite"></div>
       <div class="switch" role="group" aria-label="View">
-        <button aria-pressed="true" aria-label="Grid view" id="grid"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg><span>Grid</span></button>
+        <button aria-pressed="false" aria-label="Grid view" id="grid"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg><span>Grid</span></button>
         <button aria-pressed="false" aria-label="List view" id="list"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg><span>List</span></button>
+        <button aria-pressed="true" aria-label="Hand view" id="hand"><svg viewBox="0 0 24 24"><path d="M7.5 12V5.5a1.5 1.5 0 0 1 3 0V11 3.5a1.5 1.5 0 0 1 3 0V11 5a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7c-3 0-5-1.4-6.5-4l-3.3-5a1.8 1.8 0 0 1 2.8-2.1l2 2.1z"/></svg><span>Hand</span></button>
       </div>
     </div>
     <div id="results"></div>
@@ -47,7 +59,7 @@
   <h2 id="about">How it works</h2>
   <p>Click the amount to type a new value, or use the + buttons to add dollars. Clear starts you over at zero.</p>
   <p>CashCount takes as many $100 bills as will fit, then works down through $50, $20, $10, $5 and $1 bills. It makes the remaining change with quarters, dimes, nickels and pennies.</p>
-  <p>Each badge shows the exact quantity. Large stacks show up to four bills. Switch to List to see the subtotals.</p>
+  <p>Hand view shows up to 12 bills. The labels always give the full counts. Grid view shows up to four bills in each stack. Switch to List to see the subtotals.</p>
   <form method="dialog"><button>Got it</button></form>
 </dialog>
 </body>
