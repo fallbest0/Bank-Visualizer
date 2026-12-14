@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CashCount – US cash visualizer</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <h1><img src="assets/icon.svg" alt="">CashCount</h1>
+    <div class="currency"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="white"/><path stroke="#c33e47" stroke-width="1.55" d="M0 .8H30M0 3.87H30M0 6.94H30M0 10H30M0 13.07H30M0 16.14H30M0 19.2H30"/><path fill="#31497b" d="M0 0H13V10.8H0Z"/><path stroke="white" stroke-dasharray="1 1.5" d="M1 1.6H12M2.2 3.5H12M1 5.4H12M2.2 7.3H12M1 9.2H12"/></svg> USD</div>
+    <button id="help" aria-label="How it works"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M9.2 9a2.8 2.8 0 0 1 5.6 0c0 2.5-2.8 2.1-2.8 4.3M12 16.4v.2"/></svg><span>How it works</span></button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-label="Cash calculator">
+    <svg id="waves" viewBox="0 0 1100 258" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <label for="amount">Cash amount</label>
+    <div class="entry">
+      <span aria-hidden="true">$</span>
+      <input id="amount" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" value="273.68" aria-describedby="error">
+      <button id="edit" aria-label="Edit amount"><svg viewBox="0 0 24 24"><path d="m15.5 5.5 3 3M4 20l4.4-1L20 7.4a2.4 2.4 0 0 0-3.4-3.4L5 15.6Z"/></svg></button>
+    </div>
+    <div class="actions">
+      <button data-add="5">+$5</button><button data-add="10">+$10</button><button data-add="20">+$20</button><button data-add="50">+$50</button><button data-add="100">+$100</button>
+      <button id="clear"><svg viewBox="0 0 24 24"><path d="M3 5v5h5M3.4 10a8.6 8.6 0 1 1 1 7"/></svg>Clear</button>
+    </div>
+    <div role="alert" id="error"></div>
+  </section>
+  <section aria-labelledby="title">
+    <div class="toolbar">
+      <h2 id="title">Cash breakdown</h2>
+      <div id="summary" aria-live="polite"></div>
+      <div class="switch" role="group" aria-label="View">
+        <button aria-pressed="true" aria-label="Grid view" id="grid"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg><span>Grid</span></button>
+        <button aria-pressed="false" aria-label="List view" id="list"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg><span>List</span></button>
+      </div>
+    </div>
+    <div id="results"></div>
+  </section>
+</main>
+<dialog aria-labelledby="about">
+  <h2 id="about">How it works</h2>
+  <p>Click the amount to type a new value, or use the + buttons to add dollars. Clear starts you over at zero.</p>
+  <p>CashCount takes as many $100 bills as will fit, then works down through $50, $20, $10, $5 and $1 bills. It makes the remaining change with quarters, dimes, nickels and pennies.</p>
+  <p>Each badge shows the exact quantity. Large stacks show up to four bills. Switch to List to see the subtotals.</p>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
+</body>
+</html>
